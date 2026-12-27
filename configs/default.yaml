@@ -1,0 +1,34 @@
+detector:
+  weights: yolo11n.pt      # pretrained baseline; point at models/<your>.pt after fine-tuning
+  classes: [0]             # COCO "person". Set to your character class id after fine-tuning
+  confidence: 0.25
+  image_size: 1280         # larger helps with small characters, but is slower
+  tracker: bytetrack.yaml
+
+team:
+  # HSV ranges in OpenCV units (H 0-179, S and V 0-255), as [low, high] pairs.
+  # Empty = uncalibrated, so every non-player is "unknown". Fill in with `zvz-coach calibrate`.
+  allied: []               # example shape: [[[h, s, v], [h, s, v]]]
+  enemy: []
+  bar_region_height: 0.5   # search strip above the box, as a fraction of box height
+  min_pixel_fraction: 0.05
+
+engagement:
+  # Distances are in "body lengths" (median character box height in that frame).
+  contact_distance: 5.0    # enemy this close to the allied group counts as contact
+  min_duration_s: 1.0      # contact must last this long
+  gap_s: 3.0               # quieter than this does not end an engagement
+
+positioning:
+  group_radius: 4.0        # allies within this distance belong to the same cluster
+  min_group_size: 3
+
+recommendation:
+  lookback_s: 1.0          # window before engagement start that is judged
+  min_coverage: 0.6        # fraction of that window needing both you and your group
+  max_distance:            # UNTUNED placeholders, per role
+    tank: 6.0
+    healer: 4.0
+    ranged_dps: 5.0
+    melee_dps: 6.0
+    support: 5.0
