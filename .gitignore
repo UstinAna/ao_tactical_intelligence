@@ -9,3 +9,6 @@ models/*
 outputs/*
 *.pt
 !**/.gitkeep
+
+# Archive files
+*.zip
